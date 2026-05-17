@@ -34,7 +34,7 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@types/node": "^20.0.0"
+    "@types/node": "^25.8.0"
   },
   "devDependencies": {
     "@my-org/eslint-config-base": "*",

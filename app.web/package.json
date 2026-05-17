@@ -21,9 +21,9 @@
   },
   "dependencies": {
     "@my-org/lib.example": "*",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-router-dom": "^6.22.3"
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "react-router-dom": "^7.15.1"
   },
   "devDependencies": {
     "@my-org/eslint-config-react": "*",

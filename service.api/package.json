@@ -22,19 +22,19 @@
   "dependencies": {
     "@my-org/lib.example": "file:../lib.example",
     "cors": "^2.8.5",
-    "dotenv": "^16.4.5",
-    "express": "^4.19.2",
-    "helmet": "^7.1.0",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "helmet": "^8.1.0",
     "morgan": "^1.10.0",
     "winston": "^3.13.0",
-    "zod": "^3.23.6"
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@my-org/eslint-config-node": "*",
     "@types/cors": "^2.8.17",
     "@types/express": "^4.17.21",
     "@types/morgan": "^1.9.9",
-    "@types/node": "^20.12.7",
+    "@types/node": "^25.8.0",
     "@types/supertest": "^6.0.2",
     "@typescript-eslint/eslint-plugin": "^8.59.1",
     "@typescript-eslint/parser": "^8.59.1",
