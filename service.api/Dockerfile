@@ -3,7 +3,7 @@
 # ============================================================================
 # BASE STAGE
 # ============================================================================
-FROM node:24-alpine AS base
+FROM node:26-alpine AS base
 
 RUN apk update && apk upgrade && apk add --no-cache \
     curl=~8 \
@@ -103,7 +103,7 @@ RUN rm -rf node_modules/@my-org/lib.example && \
 # ============================================================================
 # PRODUCTION STAGE
 # ============================================================================
-FROM node:24-alpine AS production
+FROM node:26-alpine AS production
 
 RUN apk update && apk upgrade && apk add --no-cache \
     curl=~8 \
