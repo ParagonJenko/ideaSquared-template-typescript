@@ -1,49 +1,52 @@
+# Version updates run monthly in grouped minor/patch PRs; majors come as their own PRs. Security updates are a separate repo setting and are not limited by this schedule.
 version: 2
 updates:
-  - package-ecosystem: 'npm'
-    directory: '/'
+  - package-ecosystem: npm
+    directory: /
     schedule:
-      interval: 'weekly'
-      day: 'monday'
-      time: '09:00'
-      timezone: 'UTC'
-    open-pull-requests-limit: 10
+      interval: monthly
+      time: '06:00'
+      timezone: Europe/London
+    commit-message:
+      prefix: chore(deps)
+    cooldown:
+      default-days: 3
     ignore:
-      - dependency-name: '*'
-        update-types: ['version-update:semver-patch', 'version-update:semver-minor']
+      # Node.js majors are a deliberate change, not a routine PR (ideaSquared standard: 24 LTS).
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
     groups:
-      dev-dependencies:
-        dependency-type: 'development'
-      production-dependencies:
-        dependency-type: 'production'
-    commit-message:
-      prefix: 'chore(deps)'
-      include: 'scope'
+      npm-minor-patch:
+        update-types: [minor, patch]
 
-  - package-ecosystem: 'github-actions'
-    directory: '/'
+  - package-ecosystem: github-actions
+    directory: /
     schedule:
-      interval: 'weekly'
-      day: 'monday'
-      time: '09:00'
-      timezone: 'UTC'
-    open-pull-requests-limit: 5
-    ignore:
-      - dependency-name: '*'
-        update-types: ['version-update:semver-patch', 'version-update:semver-minor']
+      interval: monthly
+      time: '06:00'
+      timezone: Europe/London
     commit-message:
-      prefix: 'chore(actions)'
+      prefix: chore(deps)
+    cooldown:
+      default-days: 3
+    groups:
+      actions-minor-patch:
+        update-types: [minor, patch]
 
-  - package-ecosystem: 'docker'
-    directory: '/service.api'
+  - package-ecosystem: docker
+    directory: /service.api
     schedule:
-      interval: 'weekly'
-      day: 'monday'
-      time: '09:00'
-      timezone: 'UTC'
-    open-pull-requests-limit: 3
-    ignore:
-      - dependency-name: '*'
-        update-types: ['version-update:semver-patch', 'version-update:semver-minor']
+      interval: monthly
+      time: '06:00'
+      timezone: Europe/London
     commit-message:
-      prefix: 'chore(docker)'
+      prefix: chore(deps)
+    cooldown:
+      default-days: 3
+    ignore:
+      # Node.js majors are a deliberate change, not a routine PR (ideaSquared standard: 24 LTS).
+      - dependency-name: 'node'
+        update-types: ['version-update:semver-major']
+    groups:
+      docker-minor-patch:
+        update-types: [minor, patch]
